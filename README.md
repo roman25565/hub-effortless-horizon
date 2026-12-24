@@ -1,6 +1,6 @@
 # Effortless Building (Hub)
 
-A native mod for [Horizon](https://playhorizon.dev) (Minecraft: Java Edition 26.3 in Rust), built for Horizon Nightly 2026-12-06 (`11cd443`), mod API 0.2. Mod id: `hub_effortless`, version 0.4.1.
+A native mod for [Horizon](https://playhorizon.dev) (Minecraft: Java Edition 26.4.1 in Rust), built against Horizon `fe2aeab` using only the mod API, so it fits later builds (checked on Nightly 2026-12-24, `ee172b7`), mod API 0.2. Mod id: `hub_effortless`, version 0.4.2.
 
 A Rust port of [Effortless Building](https://github.com/Requios/effortless-building) by **Requios** (LGPL-3.0; [Modrinth](https://modrinth.com/mod/effortless-building)), made for the Hub server. The build modes' algorithms and undo/redo are translated from the original's 1.21.1 sources into Rust; no code, textures, sounds or language text of the original are shipped. All credit for the idea and the modes goes to Requios. See `NOTICE`.
 
@@ -35,10 +35,10 @@ stay closed.
 
 ## Install
 
-From the release page: put `hub_effortless-0.4.1.hmod` in your instance's `horizon-native-mods` folder (and on the server), enable it in `horizon-mods.txt` (`mod.hub_effortless:true`) and build with the Horizon Launcher:
+From the release page: put `hub_effortless-0.4.2.hmod` in your instance's `horizon-native-mods` folder (and on the server), enable it in `horizon-mods.txt` (`mod.hub_effortless:true`) and build with the Horizon Launcher:
 
 ```sh
-horizon-launcher native-build --instance <instance> --version nightly-2026-12-06-11cd443 --trust-native-code
+horizon-launcher native-build --instance <instance> --version nightly-2026-12-24-ee172b7 --trust-native-code
 ```
 
 Native mods run unsandboxed, with your account's permissions: read the source first.

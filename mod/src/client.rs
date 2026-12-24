@@ -12,10 +12,11 @@ use crate::words::{self, t};
 use mod_api::*;
 use std::time::{Duration, Instant};
 
-/// Keys: id and default (Options > Controls; the labels are in assets/hub_effortless/lang). The arrows
-/// and Z are free in the game and in the server's other mods.
+/// Keys: id and default (Options > Controls; the labels are in assets/hub_effortless/lang). Numpad
+/// Enter opens the menu; the arrows are free in the game and in the server's other mods (Z is left
+/// to the voice chat's push-to-talk).
 pub const KEYS: &[(&str, &str)] = &[
-    ("menu", "key.keyboard.z"),
+    ("menu", "key.keyboard.keypad.enter"),
     ("cycle", "key.keyboard.up"),
     ("undo", "key.keyboard.left"),
     ("redo", "key.keyboard.right"),

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "made_for": "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be",
+  "made_for": "fe2aeab55844548807f4d4569ef6d4eae54906b1",
   "entries": [
     {
       "id": "capability:registries",
@@ -61,6 +61,10 @@
     {
       "id": "handle:BlockUpdateFlags::NEIGHBORS",
       "hash": "2bb2955b2831056cc37a0837a48d595d"
+    },
+    {
+      "id": "handle:BlockUpdateFlags::contains",
+      "hash": "c94e0208f185d541f3094d944281fbbe"
     },
     {
       "id": "handle:ChunkRef::level",
@@ -303,6 +307,10 @@
       "hash": "a35157ce66e09698aa387960576e25ab"
     },
     {
+      "id": "handle:LivingRef::player",
+      "hash": "8e53331164250cadaf18e77b91bb739d"
+    },
+    {
       "id": "handle:LoadedMods::get",
       "hash": "247146e61badcb22b9bce852c3163dca"
     },
@@ -313,6 +321,14 @@
     {
       "id": "handle:LoadedMods::iter",
       "hash": "8d398201c02c4a573129366189aa9d17"
+    },
+    {
+      "id": "handle:NoteInstrument::ALL",
+      "hash": "059dcc56db8178eb4ebe0f5bf1521f5b"
+    },
+    {
+      "id": "handle:NoteInstrument::name",
+      "hash": "0c730147abac4f1e15c58a7dd95b9680"
     },
     {
       "id": "handle:PackageDependency::id",
@@ -479,12 +495,20 @@
       "hash": "ae0cfb09c522c9e9ebbf7da63b11abcf"
     },
     {
+      "id": "handle:SoundEffects::valid",
+      "hash": "b57241e856edf9daf282128f8d66ff66"
+    },
+    {
       "id": "handle:SoundPlay::at",
       "hash": "85799f16f7e1220019d81f77f20486fe"
     },
     {
       "id": "handle:SoundSource::ALL",
       "hash": "8ad18d0d3c6ebc1249de654e594d5d9c"
+    },
+    {
+      "id": "handle:SuspiciousStewEffect::new",
+      "hash": "043368552060574366c534161e51bc7f"
     },
     {
       "id": "handle:Tag::get",
@@ -543,6 +567,10 @@
       "hash": "3646b15a960b24e7775b45a1f1374672"
     },
     {
+      "id": "handle:command::CommandInvocation::player",
+      "hash": "61f2178537dc617f2ac158e451554a1a"
+    },
+    {
       "id": "handle:command::CommandSource::permission",
       "hash": "36dfda168a9932a9dfc4d3578be846a0"
     },
@@ -593,6 +621,10 @@
     {
       "id": "handle:text::Text::new",
       "hash": "cfec9783240b723d6dcff395c39e5004"
+    },
+    {
+      "id": "handle:text::Text::plain",
+      "hash": "45d54a73343ee9769940cf72e70a377d"
     },
     {
       "id": "hook:blocks",
@@ -657,6 +689,26 @@
     {
       "id": "hook:interaction_key_mapping_triggered.key",
       "hash": "d6baeded38cd3602e5108542d83ca95a"
+    },
+    {
+      "id": "hook:mirror",
+      "hash": "b80999ff6c2ea79f738262dcb9393e07"
+    },
+    {
+      "id": "hook:mirror.mirror",
+      "hash": "692e326baf9ddde2b8d613790b779803"
+    },
+    {
+      "id": "hook:mirror.mirrored",
+      "hash": "8b0346034430b0de177150a6f71a987b"
+    },
+    {
+      "id": "hook:mirror.pos",
+      "hash": "432a412d907d14466f7dab0e3738eba4"
+    },
+    {
+      "id": "hook:mirror.state",
+      "hash": "48a78d9ac39e1d8d02d5aef725143158"
     },
     {
       "id": "hook:play_sound",
@@ -1053,6 +1105,15 @@
       ]
     },
     {
+      "id": "method:prelude::ConfigHost::mods",
+      "hash": "95b9e44619ac453832c52e273dc1de9e",
+      "reached_from": [
+        "trait:ClientHost",
+        "trait:Host",
+        "trait:ServerHost"
+      ]
+    },
+    {
       "id": "method:prelude::ConfigHost::on",
       "hash": "9e09d30ede7791be2d4aee31f5d9a57f",
       "reached_from": [
@@ -1089,6 +1150,13 @@
     {
       "id": "method:prelude::ItemsClientHost::give",
       "hash": "9d30e9d6232fd7a1cbff05252da421ea",
+      "reached_from": [
+        "trait:ClientHost"
+      ]
+    },
+    {
+      "id": "method:prelude::ItemsClientHost::give_stack",
+      "hash": "5d75646d9e8fc5c12552efdb97465de1",
       "reached_from": [
         "trait:ClientHost"
       ]
@@ -1454,6 +1522,10 @@
         "PartialEq"
       ],
       "built": "none"
+    },
+    {
+      "id": "type:BlockProperties.replaceable",
+      "hash": "4bba78321cbdc5a6f3725db62fbdf6a2"
     },
     {
       "id": "type:BlockShapes",
@@ -1929,6 +2001,7 @@
         "Debug",
         "Display",
         "Eq",
+        "Hash",
         "JavaKey",
         "Ord",
         "PartialEq",
@@ -2104,6 +2177,7 @@
         "From<LevelReadError>",
         "From<block::block_metadata::BlockStateError>",
         "PartialEq",
+        "backend::AccessRefusal",
         "backend::NoBackend"
       ]
     },
@@ -2146,6 +2220,27 @@
       "built": "none"
     },
     {
+      "id": "type:MirrorEvent",
+      "hash": "b85c928b116ba7e2e6348f4381fa8060",
+      "built": "none"
+    },
+    {
+      "id": "type:MirrorEvent.mirror",
+      "hash": "5ed2463012c91da9e8079e3ae10c4eac"
+    },
+    {
+      "id": "type:MirrorEvent.mirrored",
+      "hash": "6bde6c9fa4e88985fdaf5bad45ae240a"
+    },
+    {
+      "id": "type:MirrorEvent.pos",
+      "hash": "7a1b1ac2218b7b7b87795ca3a7e397a7"
+    },
+    {
+      "id": "type:MirrorEvent.state",
+      "hash": "d086e490a587ab4ecadc17598a549bb4"
+    },
+    {
       "id": "type:ModEvent",
       "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
       "impls": [
@@ -2153,6 +2248,22 @@
         "Debug",
         "PartialEq"
       ]
+    },
+    {
+      "id": "type:NoteInstrument",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ]
+    },
+    {
+      "id": "type:NoteInstrument.Skeleton",
+      "hash": "1f23ee122bc34a742ba69aca3c856903"
     },
     {
       "id": "type:PackageDependency",
@@ -2333,7 +2444,7 @@
     },
     {
       "id": "type:PayloadSendError",
-      "hash": "7b351b73e524cc134e783efb714deb4f",
+      "hash": "3c608ffd702b81b014269358f0464898",
       "impls": [
         "Clone",
         "Debug",
@@ -2712,6 +2823,18 @@
       "hash": "fd205814d08173888e91b2e3905be815"
     },
     {
+      "id": "type:SoundEffects",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
       "id": "type:SoundPlay",
       "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
       "impls": [
@@ -2768,6 +2891,36 @@
     {
       "id": "type:StateLight.values",
       "hash": "c177521c8f12eacc847bdb78d4f0e61b"
+    },
+    {
+      "id": "type:StructureMirror",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "id": "type:StructureMirror.None",
+      "hash": "1e7b0e914af131225996355eed09a8ee"
+    },
+    {
+      "id": "type:SuspiciousStewEffect",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:SuspiciousStewEffect.id",
+      "hash": "9f086910253e02a6fae65bfbadfaec8c"
     },
     {
       "id": "type:Tag",
@@ -2980,6 +3133,10 @@
       "hash": "c91b53f037198cb3a9cb03424e25870e"
     },
     {
+      "id": "type:command::CommandArgumentValue.Long",
+      "hash": "68e0af383c646d7024eefaaef636d126"
+    },
+    {
       "id": "type:command::CommandArgumentValue.Player",
       "hash": "b752abedbd58b944587ed94cf9c2df86"
     },
@@ -3009,12 +3166,20 @@
       "hash": "1c4ac8851ea209a189241b34e31dd4e5"
     },
     {
+      "id": "type:command::CommandInvocation.entity",
+      "hash": "16746eca00997bab81a0845f1cb3270a"
+    },
+    {
       "id": "type:command::CommandInvocation.literals",
       "hash": "e331de345976bca096423bdd33236178"
     },
     {
       "id": "type:command::CommandInvocation.position",
       "hash": "58ba6919f53d127e6dd7be476d3ad069"
+    },
+    {
+      "id": "type:command::CommandInvocation.rotation",
+      "hash": "a0eb9d362003938bd6a1d0b82d3510d1"
     },
     {
       "id": "type:command::CommandSource",
@@ -3037,6 +3202,20 @@
         "Debug",
         "Eq",
         "PartialEq"
+      ]
+    },
+    {
+      "id": "type:item::item_stack::CreativeGiveError",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Display",
+        "Eq",
+        "Error",
+        "From<item::item_stack::StackWriteError>",
+        "PartialEq",
+        "backend::NoBackend"
       ]
     },
     {
