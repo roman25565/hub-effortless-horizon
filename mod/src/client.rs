@@ -159,7 +159,7 @@ impl Default for Client {
         Client {
             mode: Mode::Disabled,
             options: Options::default(),
-            allowed: vec![Mode::Disabled, Mode::Single],
+            allowed: vec![Mode::Disabled],
             modifiers: false,
             limits: Limits::SURVIVAL,
             mods: ModChoice::default(),
@@ -442,7 +442,7 @@ impl Client {
             } else {
                 // Not on a server with this mod (or not joined yet): vanilla only.
                 self.hello_at = None;
-                self.allowed = vec![Mode::Disabled, Mode::Single];
+                self.allowed = vec![Mode::Disabled];
             }
         }
         for message in std::mem::take(&mut self.outgoing) {
@@ -475,7 +475,7 @@ impl Client {
     pub fn reset(&mut self) {
         self.clicks.clear();
         self.hello_at = None;
-        self.allowed = vec![Mode::Disabled, Mode::Single];
+        self.allowed = vec![Mode::Disabled];
         self.modifiers = false;
     }
 

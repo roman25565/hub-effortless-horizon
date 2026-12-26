@@ -146,7 +146,8 @@ impl Limits {
 /// A message from the server.
 #[derive(Clone, Debug, PartialEq)]
 pub enum ToClient {
-    /// The modes the player may use (Disabled and Single always among them) and whether the
+    /// The modes the player may use (Disabled always among them; Single too, unless the list
+    /// names `disabled` without `single`: a player without the perk, 0.4.3) and whether the
     /// modifiers (mirror, array, radial mirror) are open.
     Modes(Vec<Mode>, bool),
     Limits(Limits),
@@ -186,8 +187,13 @@ impl ToClient {
             return Some(ToClient::Say(parts.next()?, parts.collect()));
         }
         if let Some(list) = text.strip_prefix("modes:") {
-            let modifiers = list.split(',').map(str::trim).any(|w| w == MODIFIERS || w == "all");
-            return Some(ToClient::Modes(parse_modes(list), modifiers));
+            let words: Vec<&str> = list.split(',').map(str::trim).collect();
+            let modifiers = words.iter().any(|w| *w == MODIFIERS || *w == "all");
+            let mut modes = parse_modes(list);
+            if words.contains(&"disabled") && !words.contains(&"single") && !words.contains(&"all") {
+                modes.retain(|m| *m != Mode::Single);
+            }
+            return Some(ToClient::Modes(modes, modifiers));
         }
         let l = text.strip_prefix("limits:")?;
         let v: Vec<i64> = l.split(',').map(|n| n.parse().ok()).collect::<Option<_>>()?;
@@ -221,16 +227,20 @@ pub fn parse_modes(list: &str) -> Vec<Mode> {
 
 /// Which modes a player may use, and whether the modifiers: everything in creative; in survival
 /// and adventure what the server granted them (`effortless modes`, run by the progression mod),
-/// else only Single. Spectators none.
+/// else nothing past vanilla (Disabled). Spectators none.
 ///
-/// `granted` is None until anything was granted: the default policy ("until progression says
-/// otherwise, survival gets Single only").
+/// `granted` is None until anything was granted. A grant without a mode or the modifiers (the
+/// perk not learned: `none`) opens nothing either: Single alone would still give the mod's quick
+/// placing with the use key held and the randomizer (0.4.3; before, survival got Single always).
 pub fn allowed_modes(game_mode: i32, granted: Option<&Grant>) -> (Vec<Mode>, bool) {
     match game_mode {
         1 => (Mode::ALL.to_vec(), true),
         3 => (vec![Mode::Disabled], false),
         _ => {
             let g = granted.cloned().unwrap_or_default();
+            if g.modes.iter().all(|m| *m == Mode::Single) && !g.modifiers {
+                return (vec![Mode::Disabled], false);
+            }
             let ids: Vec<&str> = g.modes.iter().map(|m| m.id()).collect();
             (parse_modes(&ids.join(",")), g.modifiers)
         }
@@ -304,6 +314,10 @@ mod tests {
         assert_eq!(ToClient::decode(b"modes:wall,line,bogus"), Some(m));
         assert_eq!(ToClient::decode(b"modes:all"), Some(ToClient::Modes(Mode::ALL.to_vec(), true)));
         assert_eq!(ToClient::decode(b"modes:"), Some(ToClient::Modes(vec![Mode::Disabled, Mode::Single], false)));
+        // No perk: Single stays out (the server sends only `disabled`).
+        let none = ToClient::Modes(vec![Mode::Disabled], false);
+        assert_eq!(none.encode(), "modes:disabled");
+        assert_eq!(ToClient::decode(none.encode().as_bytes()), Some(none));
         let m = ToClient::Modes(vec![Mode::Disabled, Mode::Single, Mode::Cube], true);
         assert_eq!(m.encode(), "modes:disabled,single,cube,modifiers");
         assert_eq!(ToClient::decode(m.encode().as_bytes()), Some(m));
@@ -323,12 +337,12 @@ mod tests {
     #[test]
     fn default_policy() {
         assert_eq!(allowed_modes(1, None), (Mode::ALL.to_vec(), true));
-        assert_eq!(allowed_modes(0, None), (vec![Mode::Disabled, Mode::Single], false));
-        assert_eq!(allowed_modes(2, None), (vec![Mode::Disabled, Mode::Single], false));
+        assert_eq!(allowed_modes(0, None), (vec![Mode::Disabled], false));
+        assert_eq!(allowed_modes(2, None), (vec![Mode::Disabled], false));
         assert_eq!(allowed_modes(3, None), (vec![Mode::Disabled], false));
         let granted = Grant { modes: vec![Mode::Wall, Mode::Line], modifiers: true };
         assert_eq!(allowed_modes(0, Some(&granted)), (vec![Mode::Disabled, Mode::Single, Mode::Line, Mode::Wall], true));
-        assert_eq!(allowed_modes(0, Some(&Grant::default())), (vec![Mode::Disabled, Mode::Single], false));
+        assert_eq!(allowed_modes(0, Some(&Grant::default())), (vec![Mode::Disabled], false));
         // Creative ignores grants.
         assert_eq!(allowed_modes(1, Some(&Grant::default())).0.len(), Mode::ALL.len());
     }
